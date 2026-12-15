@@ -1,19 +1,24 @@
 using System;
-using System.IO;
 using System.Runtime.InteropServices;
 
-// CleanCharts v1.0.0 — .NET 8 P/Invoke Integration Example
-// Download native library from: https://renderlabels.com/cleancharts/cleancharts-sdk-1.0.0.zip
-class Program
+namespace RenderLabels.Examples.CleanCharts
 {
-    [DllImport("cleancharts_ffi", CallingConvention = CallingConvention.Cdecl)]
-    private static extern IntPtr cleancharts_render_svg([MarshalAs(UnmanagedType.LPUTF8Str)] string input);
-
-    static void Main()
+    public static class CleanChartsNative
     {
-        string samplePath = Path.Combine("samples", "inputs", "ibcs_waterfall.json");
-        Console.WriteLine("CleanCharts v1.0.0 (.NET 8 Demo)");
-        Console.WriteLine($"Synthetic fixture: {samplePath} (exists={File.Exists(samplePath)})");
-        Console.WriteLine("Docs: https://renderlabels.com/cleancharts/manual.html");
+        private const string Lib = "cleancharts_ffi";
+        [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern IntPtr cleancharts_render_svg([MarshalAs(UnmanagedType.LPUTF8Str)] string specJson);
+        [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern IntPtr cleancharts_audit_json([MarshalAs(UnmanagedType.LPUTF8Str)] string specJson);
+        [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern void cleancharts_free_string(IntPtr ptr);
+    }
+
+    public class Program
+    {
+        public static void Main()
+        {
+            string spec = "{\"type\":\"waterfall\",\"title\":\"EBITDA Bridge\",\"theme\":\"ibcs\",\"data\":[{\"label\":\"Q3\",\"value\":420,\"kind\":\"total\"},{\"label\":\"Growth\",\"value\":95},{\"label\":\"Q4\",\"value\":515,\"kind\":\"total\"}]}";
+            IntPtr svg = CleanChartsNative.cleancharts_render_svg(spec);
+            try { Console.WriteLine($"CleanCharts .NET IBCS SVG length: {Marshal.PtrToStringUTF8(svg)?.Length} chars"); }
+            finally { CleanChartsNative.cleancharts_free_string(svg); }
+        }
     }
 }

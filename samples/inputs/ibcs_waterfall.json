@@ -1,0 +1,6 @@
+{
+  "type": "waterfall",
+  "title": "EBITDA Bridge Q4 2026 (kEUR)",
+  "theme": "ibcs",
+  "data": [{"label": "Q3", "value": 420, "kind": "total"}, {"label": "Volume", "value": 95}, {"label": "Price", "value": 35}, {"label": "Costs", "value": -40}, {"label": "Q4", "value": 510, "kind": "total"}]
+}

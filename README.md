@@ -2,19 +2,19 @@
   <strong>🇺🇸 English</strong> · <a href="./README.de.md">🇩🇪 Deutsch</a>
 </p>
 
-# CleanCharts (`v1.0.0`) — Official Public Showcase
+# VrelonCharts (`v1.0.0`) — Official Public Showcase
 
 [![RenderLabels Suite](https://img.shields.io/badge/RenderLabels-SDK%20Suite-0f766e)](https://renderlabels.com/products/)
-[![Version](https://img.shields.io/badge/Version-v1.0.0-0f4c81)](https://renderlabels.com/cleancharts/)
-[![Rust](https://img.shields.io/badge/Core-Pure%20Rust-ea580c)](https://renderlabels.com/cleancharts/)
-[![SBOM](https://img.shields.io/badge/BSI%20TR--03183--2-CycloneDX%201.6-047857)](https://renderlabels.com/sbom/cleancharts-1.0.0.cdx.json)
+[![Version](https://img.shields.io/badge/Version-v1.0.0-0f4c81)](https://renderlabels.com/vreloncharts/)
+[![Rust](https://img.shields.io/badge/Core-Pure%20Rust-ea580c)](https://renderlabels.com/vreloncharts/)
+[![SBOM](https://img.shields.io/badge/BSI%20TR--03183--2-CycloneDX%201.6-047857)](https://renderlabels.com/sbom/vreloncharts-1.0.0.cdx.json)
 [![License](https://img.shields.io/badge/Demo%20Code-MIT-64748b)](./LICENSE)
 
 > **Zero-Dependency Rust Analytics, 41 ISO/DIN/IBCS Visual Types & 5-Pillar Norm Auditor SDK (SVG/PNG/PDF/WASM)**
 >
-> 🌐 **Product Page:** https://renderlabels.com/cleancharts/ · 📖 **Manual:** https://renderlabels.com/cleancharts/manual.html · 🧪 **Live WASM Playground:** https://renderlabels.com/cleancharts/#playground
+> 🌐 **Product Page:** https://renderlabels.com/vreloncharts/ · 📖 **Manual:** https://renderlabels.com/vreloncharts/manual.html · 🧪 **Live WASM Playground:** https://renderlabels.com/vreloncharts/#playground
 
-![CleanCharts Preview](./samples/previews/preview.svg)
+![VrelonCharts Preview](./samples/previews/preview.svg)
 
 ## Overview & Core Capabilities
 
@@ -26,7 +26,7 @@
 
 - **Supported Platforms:** `win-x64, linux-x64, linux-x86, linux-arm64, linux-armhf, wasm32`
 - **Language Bindings:** `Rust, C, C++, C#/.NET, Python, WebAssembly, CLI`
-- **Offline Licensing:** RFC 8032 Ed25519 (`CLEANCHART1.0-1....`) — zero phone-home, zero telemetry, 100% air-gap ready.
+- **Offline Licensing:** RFC 8032 Ed25519 (`VRELONCHART1.0-1....`) — zero phone-home, zero telemetry, 100% air-gap ready.
 
 ## Industry Use Cases & Enterprise Scenarios
 
@@ -41,11 +41,11 @@
 
 ```bash
 # 1. Clone this showcase repository
-git clone https://github.com/renderlabels/cleancharts-showcase.git
-cd cleancharts-showcase
+git clone https://github.com/renderlabels/vreloncharts-showcase.git
+cd vreloncharts-showcase
 
 # 2. Download the official multi-architecture SDK archive from renderlabels.com
-#    https://renderlabels.com/cleancharts/cleancharts-sdk-1.0.0.zip
+#    https://renderlabels.com/vreloncharts/vreloncharts-sdk-1.0.0.zip
 
 # 3. Run the Python quickstart
 python examples/python/quickstart.py
@@ -59,7 +59,7 @@ python examples/scenarios/enterprise_scenario.py
 ```mermaid
 flowchart LR
   In["Synthetic Input<br/>samples/inputs/ibcs_waterfall.json"] --> App["Host Application<br/>Python / C# / Go / Rust / WASM"]
-  App --> ABI["Stable C-ABI / WASM-ABI<br/>CleanCharts v1.0.0"]
+  App --> ABI["Stable C-ABI / WASM-ABI<br/>VrelonCharts v1.0.0"]
   ABI --> Out["Deterministic Output<br/>SVG / PDF / JSON / Validation"]
 ```
 
@@ -69,9 +69,9 @@ See [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) for integration details.
 
 | Workload | Interface | p50 | p95 | Throughput |
 |---|---|---:|---:|---:|
-| Financial Waterfall Bridge -> Vector SVG | `cleancharts.exe (release, Win x64)` | 45.1 µs | 49.0 µs | **22,168 ops/s** |
-| Grouped Column Chart -> Vector SVG | `cleancharts.exe (release, Win x64)` | 46.5 µs | 51.0 µs | **21,495 ops/s** |
-| Financial Waterfall -> Direct Vector PDF 2.0 | `cleancharts.exe (release, Win x64)` | 65.3 µs | 71.0 µs | **15,316 ops/s** |
+| Financial Waterfall Bridge -> Vector SVG | `vreloncharts.exe (release, Win x64)` | 45.1 µs | 49.0 µs | **22,168 ops/s** |
+| Grouped Column Chart -> Vector SVG | `vreloncharts.exe (release, Win x64)` | 46.5 µs | 51.0 µs | **21,495 ops/s** |
+| Financial Waterfall -> Direct Vector PDF 2.0 | `vreloncharts.exe (release, Win x64)` | 65.3 µs | 71.0 µs | **15,316 ops/s** |
 
 ## Standards, Conformance & Scope Boundaries
 
@@ -93,5 +93,5 @@ See [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) for integration details.
 
 - **Showcase Demo Code in this Repo:** MIT License ([LICENSE](./LICENSE))
 - **Commercial SDK Binaries & 14-Day Trial Key:** https://renderlabels.com/pricing.html
-- **CycloneDX 1.6 SBOM:** https://renderlabels.com/sbom/cleancharts-1.0.0.cdx.json
+- **CycloneDX 1.6 SBOM:** https://renderlabels.com/sbom/vreloncharts-1.0.0.cdx.json
 - **Umbrella Suite Hub (All 12 SDKs):** https://github.com/renderlabels/renderlabels-suite-showcase

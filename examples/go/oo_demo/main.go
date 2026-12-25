@@ -26,14 +26,14 @@ func readCstr(p uintptr) string {
 func main() {
 	dllPath := os.Args[1]
 	dll := syscall.NewLazyDLL(dllPath)
-	verPtr, _, _ := dll.NewProc("cleancharts_abi_version").Call()
-	h, _, _ := dll.NewProc("cleancharts_chart_new").Call()
+	verPtr, _, _ := dll.NewProc("vreloncharts_abi_version").Call()
+	h, _, _ := dll.NewProc("vreloncharts_chart_new").Call()
 	events := 0
 	cb := syscall.NewCallback(func(h, ev, payload, ud uintptr) uintptr { events++; return 0 })
-	dll.NewProc("cleancharts_chart_set_event_callback").Call(h, cb, 0)
-	dll.NewProc("cleancharts_chart_set_property").Call(h, cstr("title"), cstr("Quarterly ARR"))
-	dll.NewProc("cleancharts_chart_add_series").Call(h, cstr("2026"), cstr("10,20,30"))
-	dll.NewProc("cleancharts_chart_close").Call(h)
+	dll.NewProc("vreloncharts_chart_set_event_callback").Call(h, cb, 0)
+	dll.NewProc("vreloncharts_chart_set_property").Call(h, cstr("title"), cstr("Quarterly ARR"))
+	dll.NewProc("vreloncharts_chart_add_series").Call(h, cstr("2026"), cstr("10,20,30"))
+	dll.NewProc("vreloncharts_chart_close").Call(h)
 	if events < 1 { panic("expected >= 1 native event") }
-	fmt.Printf("CleanCharts Go OO FFI PASS (version=%s, events=%d)\n", readCstr(verPtr), events)
+	fmt.Printf("VrelonCharts Go OO FFI PASS (version=%s, events=%d)\n", readCstr(verPtr), events)
 }

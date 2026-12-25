@@ -1,13 +1,13 @@
 using System;
 using System.Collections.Generic;
-using RenderLabels.CleanCharts;
+using RenderLabels.VrelonCharts;
 
 class Program
 {
     static int Main()
     {
         var events = new List<string>();
-        using var chart = new CleanChart();
+        using var chart = new VrelonChart();
         chart.ChartPropertyChanged += (_, e) => events.Add($"prop:{e.Key}");
         chart.SeriesAdding += (_, e) => { if (e.Name == "BLOCKED") { events.Add("veto:series"); e.Cancel = true; } };
         chart.SeriesAdded += (_, name) => events.Add($"series:{name}");
@@ -26,7 +26,7 @@ class Program
         if (!svg.Contains("<svg") || string.IsNullOrEmpty(audit)) return 3;
         if (!events.Contains("veto:series")) return 4;
 
-        Console.WriteLine($"C# CleanCharts OO SDK PASS (version={CleanChart.EngineVersion}, events={events.Count}, svg={svg.Length}B)");
+        Console.WriteLine($"C# VrelonCharts OO SDK PASS (version={VrelonChart.EngineVersion}, events={events.Count}, svg={svg.Length}B)");
         return 0;
     }
 }

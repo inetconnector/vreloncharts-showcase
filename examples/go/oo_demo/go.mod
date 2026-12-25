@@ -1,3 +1,3 @@
-module renderlabels/cleancharts_oo
+module renderlabels/vreloncharts_oo
 
 go 1.21

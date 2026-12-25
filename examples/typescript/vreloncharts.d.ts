@@ -1,5 +1,5 @@
-/** CleanCharts TypeScript / WASM API Definitions */
-export type CleanChartsEventName =
+/** VrelonCharts TypeScript / WASM API Definitions */
+export type VrelonChartsEventName =
   | "series_adding"
   | "series_added"
   | "point_appended"
@@ -8,11 +8,11 @@ export type CleanChartsEventName =
   | "after_render"
   | "audit_completed";
 
-export interface CleanChart {
+export interface VrelonChart {
   readonly version: string;
   title: string;
   chartType: "bar" | "line" | "pie" | "area" | "scatter" | string;
-  on(event: CleanChartsEventName, handler: (payload: Record<string, unknown>) => boolean | void): void;
+  on(event: VrelonChartsEventName, handler: (payload: Record<string, unknown>) => boolean | void): void;
   addSeries(name: string, values: number[]): void;
   renderSvg(): string;
   auditJson(): string;
